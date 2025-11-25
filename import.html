@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Open list</title>
+    <script>
+      (function () {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const d = params.get("d") || "";
+          if (!d) {
+            document.body.innerHTML = "<p>No data found in link.</p>";
+            return;
+          }
+
+          const appUrl = "miprimeraapp://importList?d=" + encodeURIComponent(d);
+
+          // Intentar abrir la app
+          window.location.href = appUrl;
+
+          // Mensaje de fallback
+          setTimeout(function () {
+            document.body.innerHTML =
+              "<p>If nothing happened, make sure the app is installed.</p>";
+          }, 1500);
+        } catch (e) {
+          document.body.innerHTML = "<p>Error reading link.</p>";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Opening app…</p>
+  </body>
+</html>
